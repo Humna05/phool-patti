@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#2b1547">
 <title>Phool Patti</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Repair the painted truck until both sides match like a mirror. A test level.">
+<meta name="description" content="Repair the painted truck until both sides match like a mirror. Three test trucks.">
 <meta property="og:title" content="Phool Patti: a truck art puzzle">
-<meta property="og:description" content="Can you make both sides match? A two minute test level.">
+<meta property="og:description" content="Can you make both sides match? Three trucks, easy to hard.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://humna05.github.io/phool-patti/">
 <meta property="og:image" content="https://humna05.github.io/phool-patti/preview.png">
@@ -33,8 +33,8 @@ main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-item
 .truck { position: relative; aspect-ratio: 720 / 1000; width: min(100%, 560px, calc((100dvh - 236px) * .72)); flex: none; }
 #body svg { display: block; width: 100%; }
 .panel { position: absolute; left: 8.3333%; top: 17%; width: 83.3333%; aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; background: #1c0f1a; }
-.tile { position: absolute; width: 16.6667%; height: 16.6667%; padding: 0; min-height: 0; border: 0; background: none; border-radius: 0; transition: left .22s, top .22s; }
-.art { position: absolute; inset: 0; background-size: 600% 600%; transition: transform .22s; }
+.tile { position: absolute; width: calc(100% / var(--n)); height: calc(100% / var(--n)); padding: 0; min-height: 0; border: 0; background: none; border-radius: 0; transition: left .22s, top .22s; }
+.art { position: absolute; inset: 0; background-size: calc(var(--n) * 100%) calc(var(--n) * 100%); transition: transform .22s; }
 button.tile { cursor: grab; }
 button.tile:active { transform: none; }
 button.tile .art { inset: 5%; border-radius: 5px; box-shadow: 0 0 0 2px #fff3d6, 0 3px 6px 1px #000a; }
@@ -49,7 +49,7 @@ button.tile .art { inset: 5%; border-radius: 5px; box-shadow: 0 0 0 2px #fff3d6,
 .foot { width: 100%; max-width: 440px; min-height: 132px; text-align: center; display: grid; gap: 10px; align-content: start; }
 .foot[hidden] { display: none; }
 #tip { min-height: 2.7em; display: grid; place-items: center; text-wrap: balance; }
-.buttons { display: flex; gap: 10px; justify-content: center; }
+.buttons { display: flex; gap: 8px; justify-content: center; }
 .main { background: #ffc21a; color: #1c0f1a; }
 .win { gap: 4px; } .win h2 { font: 400 1.7rem/1.1 Lalezar, sans-serif; color: #ffc21a; } .win h2:focus { outline: none; }
 .stars { font-size: 1.7rem; line-height: 1; letter-spacing: 6px; color: #ffc21a; } .win .buttons { margin-top: 6px; }
@@ -60,6 +60,17 @@ button.tile .art { inset: 5%; border-radius: 5px; box-shadow: 0 0 0 2px #fff3d6,
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (max-height: 560px) and (orientation: landscape) { main { flex-direction: row; gap: 20px; } .truck { width: calc((100dvh - 70px) * .72); } .foot { width: 280px; align-content: center; } }
 .tile.fixed .art { inset: -.5px; }
+.buttons button { padding: 8px 12px; white-space: nowrap; }
+button[hidden] { display: none; }
+#menu { margin: auto; width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 16px; color: inherit; background: #2b1547; border: 2px solid #ffc21a; border-radius: 8px; }
+#menu::backdrop { background: #1c0f1acc; }
+#menu h2 { font: 400 1.6rem/1.1 Lalezar, sans-serif; color: #ffc21a; margin-bottom: 12px; }
+#list { display: grid; gap: 10px; margin-bottom: 14px; }
+#list button { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 12px; padding: 8px; text-align: start; font-weight: 400; border-color: #6b4a86; }
+#list button[aria-current] { border-color: #ffc21a; }
+#list img { width: 72px; height: 72px; display: block; border-radius: 4px; }
+#list strong { display: block; font-size: 1.1rem; }
+#list .stars { font-size: 1.1rem; letter-spacing: 2px; }
 </style>
 </head>
 <body>
@@ -71,26 +82,24 @@ button.tile .art { inset: 5%; border-radius: 5px; box-shadow: 0 0 0 2px #fff3d6,
   <button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/></svg></button>
 </header>
 <main>
-  <div class="truck" id="truck"><div id="body"></div><div class="panel" id="panel" role="group" aria-label="Truck panel, 6 by 6 tiles"></div></div>
+  <div class="truck" id="truck"><div id="body"></div><div class="panel" id="panel" role="group" aria-label="Truck panel"></div></div>
   <section class="foot" id="play">
     <p id="tip" role="status"></p>
-    <div class="buttons"><button id="hint">Show me one</button><button id="again">Start over</button></div>
+    <div class="buttons"><button id="hint">Show me one</button><button id="again">Start over</button><button id="trucks">Trucks</button></div>
   </section>
   <section class="foot win" id="win" hidden>
     <h2 id="winTitle" tabindex="-1"></h2>
     <p id="starRow" class="stars" role="img"></p>
     <p id="score"></p>
-    <div class="buttons"><button id="next" class="main">Another shuffle</button><button id="share">Share</button></div>
+    <div class="buttons"><button id="nextTruck" class="main">Next truck</button><button id="next">Shuffle again</button><button id="share">Share</button></div>
   </section>
 </main>
+<dialog id="menu" aria-labelledby="menuTitle"><h2 id="menuTitle">Choose a truck</h2><div id="list"></div><button id="close">Close</button></dialog>
 <canvas id="petals" aria-hidden="true"></canvas>
 <script type="module">// All artwork is drawn here as SVG. The panel is painted once, as a right half, then mirrored.
 const PAINT = { ink: '#1c0f1a', red: '#d3172e', deep: '#8c0d2b', pink: '#f0468c', yellow: '#ffc21a', orange: '#f47b16', green: '#0f8a4b', lime: '#8fce2f', blue: '#1546b8', sky: '#27a9dd', cream: '#fff3d6' }
 const LINE = `stroke="${PAINT.ink}" stroke-width="3" stroke-linejoin="round"`
 const r1 = (n) => Math.round(n * 10) / 10
-
-// Tiles (by cell, 0 to 35) whose pair takes part in the puzzle: one of each pair is loosened.
-const PAIRS = [4, 9, 10, 11, 15, 16, 21, 22, 23, 27, 28, 34]
 
 function flower(x, y, r, petals, outer, inner, heart, turn = 0) {
   let s = ''
@@ -114,17 +123,17 @@ const feather = (x, y, size, cx, cy) => {
 }
 const dots = (list, fill, r = 4) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`).join('')
 
-function border() {
-  let s = `<path d="M0 0H300V600H0V574H274V26H0Z" fill="${PAINT.blue}"/>`
+function border(band = PAINT.blue, gem = PAINT.yellow, side = PAINT.pink) {
+  let s = `<path d="M-2 0H300V600H-2V574H274V26H-2Z" fill="${band}"/>`
   for (let x = 0; x < 274; x += 34.25) {
-    s += `<path d="M${x} 13L${x + 17} 3L${x + 34} 13L${x + 17} 23Z" fill="${PAINT.yellow}"/><circle cx="${x + 17}" cy="13" r="4" fill="${PAINT.red}"/>`
+    s += `<path d="M${x} 13L${x + 17} 3L${x + 34} 13L${x + 17} 23Z" fill="${gem}"/><circle cx="${x + 17}" cy="13" r="4" fill="${PAINT.red}"/>`
     s += `<path d="M${x} 600L${x + 17} 577L${x + 34} 600Z" fill="${PAINT.cream}"/>`
   }
-  for (let y = 26; y < 574; y += 34.25) s += `<path d="M287 ${y}L297 ${y + 17}L287 ${y + 34}L277 ${y + 17}Z" fill="${PAINT.pink}"/><circle cx="287" cy="${y + 17}" r="4" fill="${PAINT.cream}"/>`
+  for (let y = 26; y < 574; y += 34.25) s += `<path d="M287 ${y}L297 ${y + 17}L287 ${y + 34}L277 ${y + 17}Z" fill="${side}"/><circle cx="287" cy="${y + 17}" r="4" fill="${PAINT.cream}"/>`
   return s + `<path d="M0 26H274V574H0" fill="none" ${LINE}/>`
 }
 
-function half() {
+function peacocks() {
   const arch = 'M0 48C60 44 92 72 128 66C176 58 206 74 226 108C250 136 246 170 256 206V552H0'
   return `
   <rect width="300" height="600" fill="${PAINT.deep}"/>
@@ -151,11 +160,79 @@ function half() {
   ${border()}`
 }
 
-const panelSvg = () =>
-  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="600" viewBox="0 0 600 600"><defs><clipPath id="c"><rect x="-1" width="301" height="600"/></clipPath><g id="h" clip-path="url(#c)">${half()}</g></defs><use xlink:href="#h" href="#h" transform="translate(300 0)"/><use xlink:href="#h" href="#h" transform="translate(300 0) scale(-1 1)"/></svg>`
+function parrots() {
+  return `
+  <rect width="300" height="600" fill="${PAINT.green}"/>
+  ${flower(236, 68, 30, 6, PAINT.pink, PAINT.yellow, PAINT.red)}${flower(236, 532, 30, 6, PAINT.sky, PAINT.yellow, PAINT.red)}
+  <path d="M0 52C90 40 190 70 222 150C250 230 250 370 222 450C190 530 90 560 0 548" fill="${PAINT.cream}" ${LINE}/>
+  <path d="M0 68C84 58 176 84 206 158C232 234 232 366 206 442C176 516 84 542 0 532" fill="none" stroke="${PAINT.pink}" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/>
+  ${leaf(66, 116, 58, -8)}${leaf(60, 160, 50, 28, PAINT.lime)}
+  ${flower(0, 140, 82, 10, PAINT.red, PAINT.yellow, PAINT.deep, 18)}
+  <path d="M0 250C24 214 66 238 54 280C46 310 16 328 0 350" fill="${PAINT.pink}" ${LINE}/><path d="M22 256C34 250 42 260 38 274" fill="none" stroke="${PAINT.cream}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M0 436C60 418 130 428 226 392" fill="none" stroke="${PAINT.ink}" stroke-width="20" stroke-linecap="round"/><path d="M0 436C60 418 130 428 226 392" fill="none" stroke="${PAINT.orange}" stroke-width="13" stroke-linecap="round"/>
+  <path d="M92 225C88 170 160 160 174 212C184 254 216 290 208 350C204 388 210 440 226 492C192 476 166 440 154 404C112 382 96 336 104 286C106 262 94 248 92 225Z" fill="${PAINT.lime}" ${LINE}/>
+  <path d="M172 396L212 470M184 384L216 446" stroke="${PAINT.green}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M130 288C172 270 208 312 198 376C164 384 132 346 130 288Z" fill="${PAINT.green}" ${LINE}/><path d="M146 302C158 326 172 346 190 358M160 296C168 316 180 330 194 340" fill="none" stroke="${PAINT.yellow}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M102 266C126 280 158 272 180 240" fill="none" stroke="${PAINT.ink}" stroke-width="15" stroke-linecap="round"/><path d="M102 266C126 280 158 272 180 240" fill="none" stroke="${PAINT.red}" stroke-width="9" stroke-linecap="round"/>
+  <path d="M96 206C64 202 58 236 76 252C80 238 90 236 98 236Z" fill="${PAINT.red}" ${LINE}/>
+  <circle cx="122" cy="212" r="12" fill="#fff" ${LINE}/><circle cx="119" cy="213" r="5.5" fill="${PAINT.ink}"/>
+  <path d="M128 396L122 420M146 402L142 420" stroke="${PAINT.ink}" stroke-width="8" stroke-linecap="round"/>
+  ${leaf(52, 470, 56, 14)}${leaf(46, 440, 44, -20, PAINT.lime)}
+  ${flower(0, 474, 58, 8, PAINT.sky, PAINT.blue, PAINT.yellow, 22.5)}
+  ${dots([[92, 92], [150, 116], [190, 176], [84, 360], [70, 384], [120, 480], [150, 492]], PAINT.red, 6)}
+  ${border(PAINT.red, PAINT.yellow, PAINT.sky)}`
+}
+
+/** A fish pointing left before it is turned. */
+function fish(x, y, turn, size, flip = 1) {
+  let scales = ''
+  for (let row = -2; row <= 2; row++)
+    for (let col = 0; col < 5; col++) {
+      const cx = -18 + col * 20 + (row % 2 ? 10 : 0)
+      const cy = row * 15
+      if (Math.abs(cy) < 46 - Math.max(0, cx - 10) * 0.55) scales += `<path d="M${cx + 8} ${cy - 9}A10 10 0 0 0 ${cx + 8} ${cy + 9}" fill="none" stroke="${(row + col) % 2 ? PAINT.yellow : PAINT.cream}" stroke-width="4" stroke-linecap="round"/>`
+    }
+  return `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size} ${size * flip})">
+  <path d="M78 0C100 -14 116 -44 136 -46C128 -18 128 18 136 46C116 44 100 14 78 0Z" fill="${PAINT.yellow}" ${LINE}/><path d="M96 0L124 -26M98 0H122M96 0L124 26" stroke="${PAINT.red}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-24 -40C-6 -76 34 -70 48 -30Z" fill="${PAINT.pink}" ${LINE}/><path d="M-6 -44L4 -60M12 -42L24 -56" stroke="${PAINT.cream}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-88 0C-62 -52 24 -62 86 0C24 62 -62 52 -88 0Z" fill="${PAINT.orange}" ${LINE}/>${scales}
+  <path d="M-88 0C-76 -24 -54 -38 -34 -42C-22 -16 -22 16 -34 42C-54 38 -76 24 -88 0Z" fill="${PAINT.red}" ${LINE}/>
+  <circle cx="-54" cy="-10" r="10" fill="#fff" ${LINE}/><circle cx="-56" cy="-10" r="4.5" fill="${PAINT.ink}"/><path d="M-84 4C-74 12 -66 12 -58 8" fill="none" stroke="${PAINT.ink}" stroke-width="3" stroke-linecap="round"/></g>`
+}
+function fishes() {
+  let water = ''
+  for (let row = 0; row < 4; row++)
+    for (let i = -1; i < 6; i++) {
+      const x = i * 56 + (row % 2) * 28
+      const y = 470 + row * 30
+      water += `<path d="M${x} ${y + 34}V${y}A28 26 0 0 1 ${x + 56} ${y}V${y + 34}Z" fill="${row % 2 ? PAINT.sky : PAINT.blue}" ${LINE}/><path d="M${x + 14} ${y + 4}A14 13 0 0 1 ${x + 42} ${y + 4}" fill="none" stroke="${PAINT.cream}" stroke-width="4" stroke-linecap="round"/>`
+    }
+  const lotus = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0C-50 -4 -70 -30 -74 -52C-44 -50 -20 -34 0 0C20 -34 44 -50 74 -52C70 -30 50 -4 0 0Z" fill="${PAINT.pink}" ${LINE}/><path d="M0 2C-34 -20 -40 -50 -32 -76C-14 -62 -2 -40 0 2C2 -40 14 -62 32 -76C40 -50 34 -20 0 2Z" fill="${PAINT.cream}" ${LINE}/><path d="M0 2C-20 -30 -16 -66 0 -90C16 -66 20 -30 0 2Z" fill="${PAINT.pink}" ${LINE}/></g>`
+  return `
+  <rect width="300" height="600" fill="#2a1259"/>
+  ${dots([[96, 60], [150, 48], [196, 84], [250, 50], [246, 118], [226, 250], [256, 300], [36, 336], [250, 420]], PAINT.yellow, 5)}
+  ${dots([[126, 82], [222, 60], [260, 180], [52, 190], [240, 348], [14, 340]], PAINT.sky, 7)}
+  ${flower(0, 112, 72, 16, PAINT.yellow, PAINT.orange, PAINT.red, 11.25)}
+  ${water}
+  ${fish(150, 170, 24, 0.92)}
+  ${fish(134, 366, -28, 0.92)}
+  ${flower(232, 258, 22, 7, PAINT.pink, PAINT.yellow, PAINT.red)}${leaf(34, 248, 42, -20, PAINT.lime)}${leaf(34, 278, 42, 20)}${flower(0, 262, 46, 8, PAINT.pink, PAINT.yellow, PAINT.red)}
+  ${lotus(0, 492, 1)}${lotus(196, 520, 0.72)}
+  ${border(PAINT.orange, PAINT.cream, PAINT.green)}`
+}
+
+/** Each truck: grid size, which pairs of tiles are loose, paint, and the words on its board. */
+const LEVELS = [
+  { name: 'Parrots', level: 'Easy', size: 4, pairs: [2, 6, 7, 10, 11, 14], paint: parrots, body: PAINT.green, trim: PAINT.red, board: PAINT.blue, words: 'پھر ملیں گے', tips: { 1: 'Got it. Now copy what you see on the other side.', 4: 'Two more. The parrots are nearly home.' } },
+  { name: 'Peacocks', level: 'Medium', size: 6, pairs: [4, 9, 10, 11, 15, 16, 21, 22, 23, 27, 28, 34], paint: peacocks, body: PAINT.red, trim: PAINT.green, board: PAINT.green, words: 'ماں کی دعا', tips: { 1: 'Got it. The blue glow shows which tile to mirror.', 8: 'Lovely. The peacocks are coming together.' } },
+  { name: 'Fish', level: 'Hard', size: 6, pairs: Array.from({ length: 18 }, (_, i) => Math.floor(i / 3) * 6 + 3 + (i % 3)), paint: fishes, body: PAINT.blue, trim: PAINT.pink, board: PAINT.deep, words: 'دیکھ مگر پیار سے', tips: { 1: 'Good start. Every pair has a loose tile here.', 9: 'Halfway there.', 15: 'Only three left.' } },
+]
+
+const panelSvg = (level) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="600" viewBox="0 0 600 600"><defs><clipPath id="c"><rect x="-1" width="301" height="600"/></clipPath><g id="h" clip-path="url(#c)">${level.paint()}</g></defs><use xlink:href="#h" href="#h" transform="translate(300 0)"/><use xlink:href="#h" href="#h" transform="translate(300 0) scale(-1 1)"/></svg>`
 
 /** The back of the truck. The panel sits in the gap at x 60 to 660, y 170 to 770. */
-function truckSvg() {
+function truckSvg({ body, trim, board, words }) {
   const both = (s) => `<g>${s}</g><g transform="translate(720 0) scale(-1 1)">${s}</g>`
   let crown = ''
   for (let i = 0; i < 9; i++) {
@@ -174,12 +251,12 @@ function truckSvg() {
   <ellipse cx="360" cy="984" rx="340" ry="14" fill="#0005"/>
   ${both(`<rect x="70" y="880" width="116" height="106" rx="16" fill="#17151b"/><path d="M92 884v98M116 884v98M140 884v98M164 884v98" stroke="#38343f" stroke-width="5"/>`)}
   ${crown}
-  <rect x="22" y="118" width="676" height="748" rx="8" fill="${PAINT.red}" ${LINE}/>
-  <path d="M34 144H686" stroke="${PAINT.yellow}" stroke-width="22" stroke-dasharray="22 11"/><path d="M34 144H686" stroke="${PAINT.green}" stroke-width="8" stroke-dasharray="8 25" stroke-dashoffset="-7"/>
+  <rect x="22" y="118" width="676" height="748" rx="8" fill="${body}" ${LINE}/>
+  <path d="M34 144H686" stroke="${PAINT.yellow}" stroke-width="22" stroke-dasharray="22 11"/><path d="M34 144H686" stroke="${trim}" stroke-width="8" stroke-dasharray="8 25" stroke-dashoffset="-7"/>
   ${both(`<path d="M41 176V764" stroke="${PAINT.cream}" stroke-width="16" stroke-dasharray="16 12"/><path d="M41 176V764" stroke="${PAINT.sky}" stroke-width="7" stroke-dasharray="7 21" stroke-dashoffset="-4.5"/>`)}
   <rect x="52" y="162" width="616" height="616" fill="${PAINT.ink}"/>
-  <rect x="130" y="786" width="460" height="70" rx="35" fill="${PAINT.green}" ${LINE}/>
-  <text x="360" y="838" text-anchor="middle" font-family="Lalezar" font-size="46" fill="${PAINT.yellow}" stroke="${PAINT.ink}" stroke-width="5" paint-order="stroke" direction="rtl">ماں کی دعا</text>
+  <rect x="130" y="786" width="460" height="70" rx="35" fill="${board}" ${LINE}/>
+  <text x="360" y="838" text-anchor="middle" font-family="Lalezar" font-size="46" fill="${PAINT.yellow}" stroke="${PAINT.ink}" stroke-width="5" paint-order="stroke" direction="rtl">${words}</text>
   ${both(`<g class="lamp"><circle cx="82" cy="821" r="27" fill="#ff5a3c" ${LINE}/><circle cx="82" cy="821" r="13" fill="#ffd9a8"/></g>`)}
   ${chains}
   <rect x="14" y="862" width="692" height="42" rx="6" fill="${PAINT.yellow}"/><g clip-path="inset(0)">${stripes}</g><rect x="14" y="862" width="692" height="42" rx="6" fill="none" ${LINE}/>
@@ -187,8 +264,7 @@ function truckSvg() {
 }
 
 // Puzzle rules only: no drawing, so they can be tested on their own.
-const SIZE = 6
-const mirror = (cell) => cell - (cell % SIZE) + (SIZE - 1 - (cell % SIZE))
+const mirror = (cell, size) => cell - (cell % size) + (size - 1 - (cell % size))
 
 function random(seed) {
   let a = seed >>> 0
@@ -201,12 +277,12 @@ function random(seed) {
 }
 
 /** A piece fits when it looks like the mirror image of the tile opposite. The page passes a version that compares real pixels. */
-const sameById = (src, flip, cell) => (flip ? mirror(src) : src) === cell
+const sameById = (src, flip, cell, size) => (flip ? mirror(src, size) : src) === cell
 
 /** Loosens one tile from each chosen pair, so its opposite number always stays fixed as the guide. */
-function makeLevel(seed, pairs, fits = sameById) {
+function makeLevel(seed, { pairs, size }, fits = sameById) {
   const rand = random(seed)
-  const loose = pairs.map((cell) => (rand() < 0.5 ? cell : mirror(cell)))
+  const loose = pairs.map((cell) => (rand() < 0.5 ? cell : mirror(cell, size)))
   for (let tries = 0; tries < 500; tries++) {
     const order = [...loose]
     for (let i = order.length - 1; i > 0; i--) {
@@ -214,16 +290,16 @@ function makeLevel(seed, pairs, fits = sameById) {
       ;[order[i], order[j]] = [order[j], order[i]]
     }
     const pieces = new Map(loose.map((cell, i) => [cell, { src: order[i], flip: rand() < 0.5 }]))
-    if (loose.every((cell) => !fits(pieces.get(cell).src, pieces.get(cell).flip, cell))) return pieces
+    if (loose.every((cell) => !fits(pieces.get(cell).src, pieces.get(cell).flip, cell, size))) return pieces
   }
   throw new Error('No shuffle found')
 }
 
 /** Fewest moves: one per piece turned the wrong way, plus the swaps needed to undo each loop of misplaced pieces. */
-function par(pieces) {
-  const homeOf = (p) => (pieces.has(p.src) ? p.src : mirror(p.src))
+function par(pieces, size) {
+  const homeOf = (p) => (pieces.has(p.src) ? p.src : mirror(p.src, size))
   let moves = 0
-  for (const p of pieces.values()) if (!sameById(p.src, p.flip, homeOf(p))) moves++
+  for (const p of pieces.values()) if (!sameById(p.src, p.flip, homeOf(p), size)) moves++
   const seen = new Set()
   for (const start of pieces.keys()) {
     let length = 0
@@ -247,13 +323,28 @@ const HINT_COST = 3
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const place = (cell) => `row ${Math.floor(cell / SIZE) + 1}, column ${(cell % SIZE) + 1}`
 
-const picture = 'data:image/svg+xml,' + encodeURIComponent(panelSvg())
+const pictures = LEVELS.map((l) => 'data:image/svg+xml,' + encodeURIComponent(panelSvg(l)))
+const SAVED = 'phool-patti-stars'
+let level = 0
+let SIZE = LEVELS[0].size
+let picture = pictures[0]
 let pixels
 let state
+const opposite = (cell) => mirror(cell, SIZE)
+
+/** Best stars for each truck, kept on this device only. */
+function bestStars() {
+  try { return JSON.parse(localStorage.getItem(SAVED)) ?? {} } catch { return {} }
+}
+function keepStars(won) {
+  const all = bestStars()
+  all[LEVELS[level].name] = Math.max(won, all[LEVELS[level].name] ?? 0)
+  try { localStorage.setItem(SAVED, JSON.stringify(all)) } catch { /* private browsing: nothing is kept */ }
+}
 
 /** Looks at the actual picture, so two tiles that look alike are both accepted. */
 function fits(src, flip, cell) {
-  if ((flip ? mirror(src) : src) === cell) return true
+  if ((flip ? opposite(src) : src) === cell) return true
   const n = 24
   const wide = n * SIZE
   const at = (c, x, y) => 4 * ((Math.floor(c / SIZE) * n + y) * wide + (c % SIZE) * n + x)
@@ -292,7 +383,7 @@ function thump(at = 0) {
   o?.frequency.exponentialRampToValueAtTime(55, audio.currentTime + at + 0.16)
 }
 // Notes climb with every tile put right.
-const SCALE = [0, 1, 4, 5, 7, 8, 11, 12, 13, 16, 17, 19, 20, 23, 24].map((s) => 220 * 2 ** (s / 12))
+const SCALE = [0, 1, 4, 5, 7, 8, 11, 12, 13, 16, 17, 19, 20, 23, 24, 25, 28, 29].map((s) => 220 * 2 ** (s / 12))
 const pluck = (i, at = 0) => { tone(SCALE[i], at, 0.7); tone(SCALE[i] * 2, at, 0.35, 'sine', 0.06) }
 function horn() {
   ;[4, 7, 9, 7, 9, 11, 9, 13].forEach((n, i) => { tone(SCALE[n], i * 0.15, 0.2, 'sawtooth', 0.08); tone(SCALE[n] * 1.5, i * 0.15, 0.2, 'square', 0.03); if (i % 2 === 0) thump(i * 0.15) })
@@ -318,8 +409,8 @@ function makeTile(cell, piece, loose) {
 }
 
 function start(seed) {
-  const pieces = makeLevel(seed, PAIRS, fits)
-  state = { seed, pieces, best: par(pieces), total: pieces.size, moves: 0, began: 0, hints: 0, over: false, picked: null }
+  const pieces = makeLevel(seed, LEVELS[level], fits)
+  state = { seed, pieces, best: par(pieces, SIZE), total: pieces.size, moves: 0, began: 0, hints: 0, over: false, picked: null }
   document.body.classList.remove('won')
   $('win').hidden = true
   $('play').hidden = false
@@ -333,11 +424,6 @@ function count() {
   $('leftWord').textContent = state.pieces.size === 1 ? 'tile left' : 'tiles left'
   $('moves').textContent = state.moves
   $('moveWord').textContent = state.moves === 1 ? 'move' : 'moves'
-}
-const TIPS = {
-  1: 'Got it. Now copy what you see on the other side.',
-  4: 'The blue glow shows which tile you need to mirror.',
-  8: 'Lovely. The peacocks are coming together.',
 }
 function spend(cost = 1) {
   state.began ||= Date.now()
@@ -357,7 +443,8 @@ function settle(cells) {
     const done = state.total - state.pieces.size
     pluck(done - 1)
     navigator.vibrate?.(18)
-    if (TIPS[done]) $('tip').textContent = TIPS[done]
+    const tip = LEVELS[level].tips[done]
+    if (tip) $('tip').textContent = tip
   }
   count()
   if (!state.pieces.size) finish()
@@ -410,7 +497,7 @@ panel.addEventListener('pointermove', (e) => {
   drag.over = over
   if (over !== null) {
     tileAt(over).classList.add('over')
-    tileAt(mirror(over)).classList.add('twin')
+    tileAt(opposite(over)).classList.add('twin')
   }
 })
 function drop(e, cancelled) {
@@ -463,6 +550,21 @@ $('hint').onclick = () => {
 }
 $('again').onclick = () => start(state.seed)
 $('next').onclick = () => { start(Math.floor(Math.random() * 1e9)); scrollTo(0, 0) }
+$('trucks').onclick = () => {
+  const best = bestStars()
+  $('list').replaceChildren(...LEVELS.map((l, i) => {
+    const b = document.createElement('button')
+    const won = best[l.name] ?? 0
+    b.innerHTML = `<img src="${pictures[i]}" alt=""><span><strong>${l.name}</strong>${l.level}, ${l.pairs.length} loose tiles</span><span class="stars" role="img" aria-label="${won ? `Best: ${won} of 3 stars` : 'Not finished yet'}">${'★'.repeat(won)}${'☆'.repeat(3 - won)}</span>`
+    if (i === level) b.setAttribute('aria-current', 'true')
+    b.onclick = () => { $('menu').close(); open(i) }
+    return b
+  }))
+  $('menu').showModal()
+}
+$('close').onclick = () => $('menu').close()
+$('menu').onclick = (e) => { if (e.target === $('menu')) $('menu').close() }
+$('nextTruck').onclick = () => open(level + 1)
 $('sound').onclick = () => { soundOn = !soundOn; $('sound').setAttribute('aria-pressed', soundOn); if (soundOn) pluck(4) }
 
 function finish() {
@@ -470,7 +572,11 @@ function finish() {
   const seconds = Math.round((Date.now() - state.began) / 1000)
   const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
   const won = stars(state.moves, state.best)
+  const truck = LEVELS[level]
+  const round = state
+  keepStars(won)
   setTimeout(() => {
+    if (state !== round) return
     document.body.classList.add('won')
     horn()
     petals()
@@ -478,12 +584,14 @@ function finish() {
     $('starRow').textContent = '★'.repeat(won) + '☆'.repeat(3 - won)
     $('starRow').setAttribute('aria-label', `${won} of 3 stars`)
     $('score').textContent = `${state.moves} moves in ${time}. ${won === 3 ? 'Hard to beat.' : `${state.best + 1} or fewer earns 3 stars.`}`
+    $('nextTruck').hidden = level === LEVELS.length - 1
+    $('next').classList.toggle('main', level === LEVELS.length - 1)
     $('play').hidden = true
     $('win').hidden = false
     $('winTitle').focus({ preventScroll: true })
     $('share').textContent = 'Share'
     $('share').onclick = async () => {
-      const text = `Phool Patti 🦚 ${'⭐'.repeat(won)}\nI finished the truck in ${state.moves} moves and ${time}. Can you beat that?\nhttps://humna05.github.io/phool-patti/`
+      const text = `Phool Patti 🦚 ${'⭐'.repeat(won)}\nI finished the ${truck.name} truck (${truck.level}) in ${state.moves} moves and ${time}. Can you beat that?\nhttps://humna05.github.io/phool-patti/`
       try {
         if (navigator.share) return await navigator.share({ text })
         await navigator.clipboard.writeText(text)
@@ -528,17 +636,27 @@ function petals() {
   requestAnimationFrame(step)
 }
 
-$('body').innerHTML = truckSvg()
-const image = new Image()
-image.onload = () => {
-  const cv = document.createElement('canvas')
-  cv.width = cv.height = 24 * SIZE
-  const g = cv.getContext('2d', { willReadFrequently: true })
-  g.drawImage(image, 0, 0, cv.width, cv.height)
-  pixels = g.getImageData(0, 0, cv.width, cv.height).data
-  start(7)
+/** Loads a truck, then starts it once its picture can be compared tile by tile. */
+function open(i) {
+  level = i
+  SIZE = LEVELS[i].size
+  picture = pictures[i]
+  const image = new Image()
+  image.onload = () => {
+    if (level !== i) return
+    const cv = document.createElement('canvas')
+    cv.width = cv.height = 24 * SIZE
+    const g = cv.getContext('2d', { willReadFrequently: true })
+    g.drawImage(image, 0, 0, cv.width, cv.height)
+    pixels = g.getImageData(0, 0, cv.width, cv.height).data
+    $('body').innerHTML = truckSvg(LEVELS[i])
+    panel.style.setProperty('--n', SIZE)
+    panel.setAttribute('aria-label', `${LEVELS[i].name} panel, ${SIZE} by ${SIZE} tiles`)
+    start(7)
+  }
+  image.src = picture
 }
-image.src = picture
+open(0)
 </script>
 </body>
 </html>
