@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1547">
+<title>Phool Patti</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Repair the painted truck until both sides match like a mirror. Three test trucks.">
+<meta property="og:title" content="Phool Patti: a truck art puzzle">
+<meta property="og:description" content="Can you make both sides match? Three trucks, easy to hard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://humna05.github.io/phool-patti/">
+<meta property="og:image" content="https://humna05.github.io/phool-patti/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icon.png">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="hills" aria-hidden="true"><svg viewBox="0 0 800 300" preserveAspectRatio="none"><path d="M0 170L90 70l60 70L260 20l110 130 80-70 110 100 90-120 150 130v140H0z" fill="#5b2a6e"/><path d="M0 220l120-70 130 60 140-80 160 90 120-60 130 50v90H0z" fill="#3a1a55"/></svg></div>
+<header>
+  <h1>Phool Patti</h1>
+  <p class="count"><b id="left"></b> <span id="leftWord"></span></p>
+  <p class="count"><b id="moves">0</b> <span id="moveWord">moves</span></p>
+  <button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/></svg></button>
+</header>
+<main>
+  <div class="truck" id="truck"><div id="body"></div><div class="panel" id="panel" role="group" aria-label="Truck panel"></div></div>
+  <section class="foot" id="play">
+    <p id="tip" role="status"></p>
+    <div class="buttons"><button id="hint">Show me one</button><button id="again">Start over</button><button id="trucks">Trucks</button></div>
+  </section>
+  <section class="foot win" id="win" hidden>
+    <h2 id="winTitle" tabindex="-1"></h2>
+    <p id="starRow" class="stars" role="img"></p>
+    <p id="score"></p>
+    <div class="buttons"><button id="nextTruck" class="main">Next truck</button><button id="next">Shuffle again</button><button id="share">Share</button></div>
+  </section>
+</main>
+<dialog id="menu" aria-labelledby="menuTitle"><h2 id="menuTitle">Choose a truck</h2><div id="list"></div><button id="close">Close</button></dialog>
+<canvas id="petals" aria-hidden="true"></canvas>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
